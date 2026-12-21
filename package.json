@@ -2,7 +2,7 @@
   "name": "atreya-web-ecosystem",
   "private": true,
   "version": "0.0.0",
-  "description": "Personal web ecosystem: atreyakamat.dev plus the blog, teach, create, speak and weddings sites",
+  "description": "Personal web ecosystem: atreyakamat.dev plus the blog, teach, create, speak weddings and portfolio sites",
   "workspaces": [
     "apps/*",
     "packages/*"
@@ -22,6 +22,8 @@
     "build:create": "npm run build -w apps/create",
     "dev:weddings": "npm run dev -w apps/weddings",
     "build:weddings": "npm run build -w apps/weddings",
+    "dev:portfolio": "npm run dev -w apps/portfolio",
+    "build:portfolio": "npm run build -w apps/portfolio",
     "build:all": "npm run build --workspaces --if-present"
   }
 }
