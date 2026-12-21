@@ -32,7 +32,8 @@ npm run lint           # all workspaces
 ## Deployment (Netlify, one site per app)
 
 - **atreyakamat.dev:** the root `netlify.toml` builds `apps/dev` and publishes `apps/dev/out`. Leave the base directory empty in the Netlify UI.
-- **teach / speak / create / portfolio:** create a new Netlify site from this repo. Set the base directory to `apps/<name>`, and Netlify reads `apps/<name>/netlify.toml` (build `npm run build`, publish `out`). Then add the custom domain `<name>.atreyakamat.dev`.
+- **portfolio:** the Netlify project builds from the repo root with Package directory `apps/portfolio` (see `apps/portfolio/netlify.toml`: `npm run build:portfolio`, publish `apps/portfolio/out`).
+- **teach / speak / create:** create a new Netlify site from this repo. Set the base directory to `apps/<name>`, and Netlify reads `apps/<name>/netlify.toml` (build `npm run build`, publish `out`). Then add the custom domain `<name>.atreyakamat.dev`.
 
 ## Content rules
 

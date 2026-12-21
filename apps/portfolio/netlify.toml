@@ -1,15 +1,17 @@
-# Netlify site for portfolio.atreyakamat.dev (Netlify project: atreya-portfolio)
-# In the Netlify UI for this site set Base directory = apps/portfolio.
-# Netlify then reads this file (not the root one).
+# Netlify site for portfolio.atreyakamat.dev (Netlify project: atreyaportfolio)
+#
+# The Netlify project builds from the repo root with Package directory =
+# apps/portfolio, so the command and publish path below are relative to the
+# repo root. (A root `npm run build` would build the dev site, not this one.)
 [build]
-  command = "npm run build"
-  publish = "out"
+  command = "npm run build:portfolio"
+  publish = "apps/portfolio/out"
 
 [build.environment]
   NODE_VERSION = "22"
   # This app is a fully static export (output: "export"), so it needs no
   # Next.js runtime. Netlify auto-installs @netlify/plugin-nextjs for any
-  # Next.js project; skipping it makes Netlify publish ./out as plain files.
+  # Next.js project; skipping it makes Netlify publish the export as plain files.
   NETLIFY_NEXT_PLUGIN_SKIP = "true"
 
 [[headers]]
