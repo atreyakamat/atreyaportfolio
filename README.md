@@ -9,6 +9,7 @@ One npm-workspaces monorepo for four sites that share a brand and a component li
 | `apps/speak` | speak.atreyakamat.dev | Cobalt Lemonade (cobalt + lemonade) | Talks and booking |
 | `apps/create` | create.atreyakamat.dev (atreya.mp4) | Acid Duotone (black + acid lemon) | Brand, stickers, creative coding, reels |
 | `apps/weddings` | Saltwater Studios (domain TBD) | Its own brand: tide ink, salt, sand, golden hour | Wedding reels for couples and videographers |
+| `apps/portfolio` | portfolio.atreyakamat.dev | Midnight Citrus (navy + lemon) | One-page creative portfolio: design, web, marketing, video, live websites, collaborations |
 
 Shared packages:
 
@@ -22,7 +23,7 @@ Stack: Next.js (static export), TypeScript, Tailwind CSS 4, Framer Motion, Lenis
 ```bash
 npm install            # once, at the repo root
 npm run dev            # atreyakamat.dev on localhost:3000
-npm run dev:teach      # or dev:speak, dev:create
+npm run dev:teach      # or dev:speak, dev:create, dev:portfolio
 npm run build          # dev site → apps/dev/out
 npm run build:teach    # or build:speak, build:create, build:all
 npm run lint           # all workspaces
@@ -31,7 +32,7 @@ npm run lint           # all workspaces
 ## Deployment (Netlify, one site per app)
 
 - **atreyakamat.dev:** the root `netlify.toml` builds `apps/dev` and publishes `apps/dev/out`. Leave the base directory empty in the Netlify UI.
-- **teach / speak / create:** create a new Netlify site from this repo. Set the base directory to `apps/<name>`, and Netlify reads `apps/<name>/netlify.toml` (build `npm run build`, publish `out`). Then add the custom domain `<name>.atreyakamat.dev`.
+- **teach / speak / create / portfolio:** create a new Netlify site from this repo. Set the base directory to `apps/<name>`, and Netlify reads `apps/<name>/netlify.toml` (build `npm run build`, publish `out`). Then add the custom domain `<name>.atreyakamat.dev`.
 
 ## Content rules
 

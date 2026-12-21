@@ -1,0 +1,14 @@
+# Netlify site for portfolio.atreyakamat.dev
+# In the Netlify UI for this site set Base directory = apps/portfolio.
+# Netlify then reads this file (not the root one).
+[build]
+  command = "npm run build"
+  publish = "out"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[[headers]]
+  for = "/work/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

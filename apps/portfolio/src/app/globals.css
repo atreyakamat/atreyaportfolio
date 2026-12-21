@@ -1,0 +1,95 @@
+@import "tailwindcss";
+@import "@atreya/brand/tokens.css";
+@import "@atreya/brand/light.css";
+
+/* Fonts come from next/font (see app/fonts.ts); map the brand font tokens to them. */
+@theme inline {
+  --font-body: var(--nf-body), Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--nf-display), "Helvetica Neue", Arial, sans-serif;
+  --font-serif: var(--nf-serif), Georgia, serif;
+  --font-mono: var(--nf-mono), ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+@source "../../../../packages/brand/src";
+@source "../../../../packages/ui/src";
+
+html {
+  overflow-x: hidden;
+  background: var(--color-navy-950);
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-navy-500) var(--color-navy-950);
+  scroll-padding-top: 5rem;
+}
+
+body {
+  margin: 0;
+  background: var(--color-navy-950);
+  color: var(--color-paper);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+}
+
+::selection {
+  background: var(--color-lemon-400);
+  color: var(--color-navy-950);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-lemon-400);
+  outline-offset: 3px;
+}
+
+/* Lenis smooth scroll */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+/* Disciplines ticker */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  animation: marquee 38s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Soft grain + lemon glow behind the hero. Pure CSS, no image request. */
+.hero-glow {
+  background:
+    radial-gradient(60rem 30rem at 85% -10%, rgba(244, 255, 92, 0.13), transparent 60%),
+    radial-gradient(40rem 26rem at -10% 110%, rgba(74, 90, 166, 0.28), transparent 60%);
+}
+[data-theme="light"] .hero-glow {
+  background:
+    radial-gradient(60rem 30rem at 85% -10%, rgba(233, 255, 79, 0.45), transparent 60%),
+    radial-gradient(40rem 26rem at -10% 110%, rgba(154, 164, 208, 0.35), transparent 60%);
+}
+
+/* Light-mode extras this site uses that light.css does not map. */
+[data-theme="light"] .bg-navy-950\/75 { background-color: rgba(245, 241, 232, 0.85); }
+[data-theme="light"] .text-paper\/80 { color: rgba(17, 22, 46, 0.8); }
+[data-theme="light"] .text-paper\/60 { color: rgba(17, 22, 46, 0.66); }
+[data-theme="light"] .bg-navy-900\/40 { background-color: rgba(255, 253, 246, 0.6); }
+[data-theme="light"] .shadow-card { box-shadow: 0 1px 0 rgba(17, 22, 46, 0.04), 0 18px 40px -24px rgba(17, 22, 46, 0.25); }
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+}
