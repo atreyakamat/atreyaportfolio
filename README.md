@@ -4,11 +4,11 @@ One npm-workspaces monorepo for four sites that share a brand and a component li
 
 | App | Domain | Palette | What it is |
 | --- | --- | --- | --- |
-| `apps/dev` | [atreyakamat.dev](https://atreyakamat.dev) | Midnight Citrus (navy + lemon) | Freelance product engineering, Goa services, proof of work |
+| `apps/dev` | [atreyakamat.dev](https://atreyakamat.dev) | Midnight Citrus (navy + lemon) | Tech portfolio: software, apps, Goa services. Two shareable portfolio pages: `/tech/` and `/creative/` |
 | `apps/teach` | teach.atreyakamat.dev | Sunlit Ink (paper + ink + lemon marker) | Tuition and workshops |
 | `apps/speak` | speak.atreyakamat.dev | Cobalt Lemonade (cobalt + lemonade) | Talks and booking |
 | `apps/create` | create.atreyakamat.dev (atreya.mp4) | Acid Duotone (black + acid lemon) | Brand, stickers, creative coding, reels |
-| `apps/weddings` | Saltwater Studios (domain TBD) | Its own brand: tide ink, salt, sand, golden hour | Wedding reels for couples and videographers |
+| `apps/weddings` | (older Saltwater draft) | Its own brand: tide ink, salt, sand, golden hour | Replaced by the Saltwater Studios site in `atreyakamat/new-business` (`apps/saltwater-studios`, saltwater.atreyakamat.dev) |
 | `apps/portfolio` | portfolio.atreyakamat.dev | Midnight Citrus (navy + lemon) | One-page creative portfolio: design, web, marketing, video, live websites, collaborations |
 
 Shared packages:
