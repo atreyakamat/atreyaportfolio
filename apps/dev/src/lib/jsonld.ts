@@ -12,8 +12,8 @@ export const personLd = {
   email: `mailto:${personalInfo.email}`,
   image: `${site}/atreyapfp.webp`,
   address: { "@type": "PostalAddress", addressRegion: "Goa", addressCountry: "IN" },
-  sameAs: [personalInfo.githubUrl, personalInfo.linkedinUrl],
-  knowsAbout: ["Web development", "Custom software", "Next.js", "Python", "AI automation", "Local SEO"],
+  sameAs: [personalInfo.githubUrl, personalInfo.linkedinUrl, personalInfo.instagramUrl, personalInfo.studioUrl],
+  knowsAbout: ["Web development", "Custom software", "Mobile apps", "Next.js", "Python", "AI automation", "Local SEO", "Video editing"],
 };
 
 export const businessLd = {

@@ -91,6 +91,9 @@ export const personalInfo = {
   email: "atkamat1204@gmail.com",
   githubUrl: "https://github.com/atreyakamat",
   linkedinUrl: "https://linkedin.com/in/atreya-kamat",
+  instagramUrl: "https://www.instagram.com/atreya.mp4/",
+  /** The creative side: reels, social media, weddings and polaroids. */
+  studioUrl: "https://saltwater.atreyakamat.dev",
   resumeUrl: "/atreya_kamat_resume.pdf",
   siteUrl: "https://atreyakamat.dev",
 };
