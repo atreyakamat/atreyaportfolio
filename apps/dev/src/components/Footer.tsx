@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Monogram } from "@atreya/brand/monogram";
 import { EcosystemNav } from "@atreya/ui/EcosystemNav";
 import { LocalClock } from "@atreya/ui/LocalClock";
+import { HiddenGame } from "@/components/HiddenGame";
 import { personalInfo } from "@/data/portfolio";
 import { services } from "@/data/services";
 
@@ -10,7 +11,11 @@ export function Footer() {
     <footer className="relative overflow-hidden border-t border-white/10 px-5 pt-16 md:px-10">
       <div className="mx-auto grid max-w-[96rem] gap-10 font-mono text-[11px] uppercase tracking-[0.18em] text-navy-300 md:grid-cols-4">
         <div className="space-y-3">
-          <span className="block text-paper"><Monogram size={34} /></span>
+          <span className="block text-paper">
+            <HiddenGame>
+              <Monogram size={34} />
+            </HiddenGame>
+          </span>
           <p>Freelance product engineer</p>
           <p>
             Goa · <LocalClock className="tabular-nums text-paper" /> IST
