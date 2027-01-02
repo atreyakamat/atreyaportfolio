@@ -6,8 +6,8 @@ import { personalInfo } from "@/data/portfolio";
 
 const links = [
   { label: "Services", href: "/#services" },
-  { label: "System", href: "/#system" },
-  { label: "Proof", href: "/#proof" },
+  { label: "Tech work", href: "/tech/" },
+  { label: "Creative", href: "/creative/" },
   { label: "About", href: "/#about" },
   { label: "Blog", href: "/blog/" },
   { label: "Contact", href: "/#contact" },

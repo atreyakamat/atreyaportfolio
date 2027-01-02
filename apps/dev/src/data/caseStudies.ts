@@ -2,6 +2,9 @@
  * Case studies: real builds, written only from what each repository and live
  * site show. No invented metrics. `quote` stays null until the client gives one.
  *
+ * Client names stay out until the client agrees to be named (staff app: the
+ * villa company is unnamed on purpose).
+ *
  * Security note (inventory system): this is an internal tool. Do not add its
  * hosted URL, role design, schema names, accounts or any org data here.
  */
@@ -50,6 +53,48 @@ const SVC = {
 };
 
 export const caseStudies: CaseStudy[] = [
+  {
+    slug: "staff-attendance-task-app-goa-villa-company",
+    title: "Staff attendance & task app",
+    summary: "A phone app and dashboard that tell a luxury villa company who is on site, what got done and what slipped.",
+    client: "A luxury villa company in North Goa",
+    location: "North Goa",
+    year: "2026",
+    kind: "Custom mobile app & dashboard",
+    services: [SVC.software],
+    problem: [
+      "A luxury villa company in North Goa runs staff across an office and several properties. Attendance, daily duties and one-off jobs lived in chats, calls and a monthly sheet.",
+      "Managers needed to know, without phoning around, who had checked in at the right place, which duties were done, and what was still open at the end of the day.",
+    ],
+    approach: [
+      { title: "Written scope first", desc: "A short statement of work set the features, the dates and what was out of scope before any code." },
+      { title: "Phone first for staff", desc: "Staff get an Android app built to stay smooth on cheap phones. Managers get the same app plus a web dashboard." },
+      { title: "Hard to cheat", desc: "Rules live in the database, not only in the app, so a tampered phone cannot mark a duty done or move a check-in." },
+      { title: "Tested from every side", desc: "Every action is tested with positive and negative cases from each place it can be done: phone, dashboard and database." },
+    ],
+    built: [
+      { title: "Location-checked attendance", desc: "Check-in and check-out against each workplace's set radius, with late, early and outside-area entries flagged for managers." },
+      { title: "Per-person daily duties", desc: "Each person has their own recurring checklist. Unfinished items carry forward and show in the reports." },
+      { title: "One-time tasks", desc: "Managers give a task with a deadline; staff accept it, start it and mark it done, with reminders only in work hours." },
+      { title: "Shifts that fit real staff", desc: "Fixed-schedule staff are checked against their shift; flexible staff clock in and out and their hours are recorded." },
+      { title: "Daily, weekly and monthly reports", desc: "Who came in, what got done, what slipped and who fell short, in one view." },
+      { title: "Photo proof that cleans itself up", desc: "Pictures are compressed on the phone and removed after 30 days, with a reminder to back up first." },
+      { title: "Admin-approved password resets", desc: "Staff request a reset; only the admin can approve it and issue a new password." },
+    ],
+    flow: ["Check in", "Daily duties", "One-time tasks", "Check out", "Report"],
+    stack: ["React", "Expo (React Native)", "TypeScript", "Supabase (Postgres, Auth, row-level security)", "Firebase Cloud Messaging", "GitHub Actions"],
+    outcome: [
+      "Scoped in mid-December 2026 and built for launch with the client's staff in late December 2026.",
+      "Managers see attendance, duties and open tasks on one screen instead of chasing chats.",
+      "Changes the client asked for after the scope was signed were delivered alongside the first release.",
+    ],
+    images: [],
+    liveUrl: null,
+    quote: null,
+    seoTitle: "Staff Attendance App for a Goa Villa Company: Case Study",
+    seoDescription:
+      "How I built a staff attendance and task app for a luxury villa company in North Goa: location-checked check-ins, daily duties, tasks and reports.",
+  },
   {
     slug: "beyond-temptation-cafe-website",
     title: "Beyond Temptation",
