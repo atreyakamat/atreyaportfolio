@@ -334,6 +334,29 @@ input[type="range"] {
   }
 }
 
+/* Upright phone: the car shows above, the menu scrolls below. */
+@media (max-width: 900px) and (orientation: portrait) {
+  .screen-garage {
+    top: 46%;
+    width: 100%;
+    padding: 0.75rem 1.25rem 1rem;
+    background: rgb(20 23 28 / 0.94);
+  }
+  .screen-garage .title {
+    font-size: 2.25rem;
+  }
+  .garage-blurb,
+  .screen-garage .car-bars {
+    display: none;
+  }
+  .screen-garage [role="tablist"] {
+    margin-top: 0.5rem;
+  }
+  .screen-garage .car-grid {
+    grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+  }
+}
+
 @media (max-height: 700px) {
   .screen-garage {
     padding-top: 1rem;
