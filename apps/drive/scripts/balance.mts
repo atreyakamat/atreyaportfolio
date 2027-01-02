@@ -5,13 +5,13 @@ import { BODIES, CLASSES, specFor, STOCK_BUILD, type BodyId, type VehicleSpec } 
 import { TUNE } from "../src/game/content/tune";
 import { Driver } from "../src/game/sim/ai";
 import { makeRng } from "../src/game/sim/math";
-import { homeTracks, type Track } from "../src/game/sim/track";
+import { allTracks, type Track } from "../src/game/sim/track";
 import { Vehicle, idleControls } from "../src/game/sim/vehicle";
 
 /** Pace gap between neighbouring classes. */
 const STEP = 0.955;
 const DT = 1 / 120;
-const tracks: Track[] = homeTracks();
+const tracks: Track[] = allTracks();
 
 /** One flying lap, timed from the second crossing of the line. */
 export function lap(spec: VehicleSpec, track: Track) {
