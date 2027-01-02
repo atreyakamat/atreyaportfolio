@@ -5,6 +5,7 @@ One npm-workspaces monorepo for four sites that share a brand and a component li
 | App | Domain | Palette | What it is |
 | --- | --- | --- | --- |
 | `apps/dev` | [atreyakamat.dev](https://atreyakamat.dev) | Midnight Citrus (navy + lemon) | Tech portfolio: software, apps, Goa services. Two shareable portfolio pages: `/tech/` and `/creative/` |
+| `apps/blog` | atreyakamat.dev/blog | | Blog, built together with `apps/dev` and served under `/blog` |
 | `apps/teach` | teach.atreyakamat.dev | Sunlit Ink (paper + ink + lemon marker) | Tuition and workshops |
 | `apps/speak` | speak.atreyakamat.dev | Cobalt Lemonade (cobalt + lemonade) | Talks and booking |
 | `apps/create` | create.atreyakamat.dev (atreya.mp4) | Acid Duotone (black + acid lemon) | Brand, stickers, creative coding, reels |
@@ -37,7 +38,7 @@ npm run lint           # all workspaces
 
 ## Content rules
 
-- Content lives in each app's `src/data/` files. Blog posts on atreyakamat.dev live in `apps/dev/content/posts/*.md` and can be written at `/admin` (see `apps/dev/content/README.md`).
+- Content lives in each app's `src/data/` files. Blog posts on atreyakamat.dev live in `apps/blog/content/posts/*.md` and can be written at `/blog/admin/` (see `apps/blog/content/README.md`).
 - A URL that is not confirmed stays `null`. Never link a private repo.
 - No metrics, clients, testimonials, dates or results without evidence.
 - Lemon is never text on a light background (contrast about 1.1:1). On light surfaces it is a fill or a highlighter.
