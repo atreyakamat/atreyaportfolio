@@ -9,9 +9,11 @@
   ],
   "scripts": {
     "dev": "npm run dev -w apps/dev",
-    "build": "npm run build -w apps/dev && npm run build -w apps/blog && rm -rf apps/dev/out/blog && cp -r apps/blog/out apps/dev/out/blog",
+    "build": "npm run build -w apps/dev && npm run build -w apps/blog && rm -rf apps/dev/out/blog && cp -r apps/blog/out apps/dev/out/blog && npm run build -w apps/drive && rm -rf apps/dev/out/drive && cp -r apps/drive/out apps/dev/out/drive",
     "lint": "npm run lint --workspaces --if-present",
     "legacy:build": "npm --prefix legacy/vite-site ci && npm --prefix legacy/vite-site run build",
+    "dev:drive": "npm run dev -w apps/drive",
+    "build:drive": "npm run build -w apps/drive",
     "dev:blog": "npm run dev -w apps/blog",
     "build:blog": "npm run build -w apps/blog",
     "dev:speak": "npm run dev -w apps/speak",
