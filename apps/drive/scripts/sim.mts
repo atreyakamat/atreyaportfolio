@@ -1,5 +1,6 @@
 // Races every car on every track, without graphics. Run: npm run sim [-- --quick]
 // Fails if a class is uneven by more than 4% or any car gets stuck.
+import { bin } from "./bin.mjs";
 import { spawn } from "node:child_process";
 import { BODIES, CLASSES, STOCK_BUILD, type BodyId } from "../src/game/content/cars";
 import { Driver } from "../src/game/sim/ai";
@@ -29,7 +30,7 @@ if (job > 0) {
   console.log("Solo laps, average of every track:");
   const solo = await new Promise<string>((done) => {
     let out = "";
-    const p = spawn(process.execPath, ["node_modules/tsx/dist/cli.mjs", "scripts/balance.mts"]);
+    const p = spawn(process.execPath, [bin("tsx/dist/cli.mjs"), "scripts/balance.mts"]);
     p.stdout.on("data", (d) => (out += d));
     p.on("close", () => done(out));
   });

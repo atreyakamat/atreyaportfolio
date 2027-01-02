@@ -6,15 +6,15 @@ Built with Next.js, TypeScript, Tailwind, three.js and react-three-fiber.
 
 ## Run it
 
-You need Node.js 20.9 or newer.
+You need Node.js 20.9 or newer. From the repo root:
 
 ```bash
 npm install
-npm run build
-npm start
+npm run build:drive
+npm start -w apps/drive
 ```
 
-Open http://localhost:3000. Sound starts on your first click, tap or key press.
+Open http://localhost:3000/drive/. Sound starts on your first click, tap or key press.
 
 ## What it runs on
 
@@ -28,7 +28,7 @@ It needs WebGL 2: any recent Chrome, Edge, Firefox or Safari (16.4 or newer). A 
 
 Turn the phone sideways. Slide a thumb along the strip on the left to steer: further from the middle turns harder. Gas, Brake, Drift and Nitro are on the right. Pause, View and Reset are at the top, with Map and Enter in the open world.
 
-For development with live reload, use `npm run dev`. It runs slower than the built version, so judge frame rate with `npm start`.
+For development with live reload, use `npm run dev:drive` from the repo root. It runs slower than the built version, so judge frame rate on the build.
 
 ## Controls
 
@@ -96,6 +96,8 @@ Pick Realistic, Neon night or Retro low-poly on the main menu. Quality on Auto l
 
 ## Commands
 
+Run these from `apps/drive`.
+
 | Command | What it does |
 | --- | --- |
 | `npm run check` | Type check, lint, tests and build |
@@ -110,4 +112,4 @@ Pick Realistic, Neon night or Retro low-poly on the main menu. Quality on Auto l
 | `node scripts/serve-and.mjs playthrough.mjs` | Play every mode in every style in Chrome, after a build |
 | `node scripts/serve-and.mjs memory.mjs` | Check that switching style or track leaks nothing |
 
-`PERFORMANCE.md` has the measured frame times. `PLAN.md` explains the code layout. `DECISIONS.md` lists the choices made and why.
+`PERFORMANCE.md` has the measured frame times. `CLOSEOUT.md` explains the code layout and the state of the project. `DECISIONS.md` lists the choices made and why.

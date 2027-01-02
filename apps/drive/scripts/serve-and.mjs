@@ -3,9 +3,9 @@
 import { spawn } from "node:child_process";
 const port = process.env.PORT ?? "3211";
 const env = { ...process.env, PORT: port };
-const server = spawn(process.execPath, ["node_modules/next/dist/bin/next", "start", "-p", port], { stdio: "ignore", env });
+const server = spawn(process.execPath, ["scripts/serve.mjs"], { stdio: "ignore", env });
 for (let i = 0; i < 80; i++) {
-  if (await fetch(`http://localhost:${port}`).then((r) => r.ok, () => false)) break;
+  if (await fetch(`http://localhost:${port}/drive/`).then((r) => r.ok, () => false)) break;
   await new Promise((f) => setTimeout(f, 120));
 }
 const codes = await Promise.all(

@@ -42,7 +42,7 @@ export async function game(browser, { size = [1280, 720], settings = {}, query =
     if (["error", "warning"].includes(m.type())) problems.push(`${m.type()}: ${m.text().slice(0, 900)}`);
   });
   page.on("pageerror", (e) => problems.push(`pageerror: ${e.message}`));
-  await page.goto(`http://localhost:${port}/${query}`);
+  await page.goto(`http://localhost:${port}/drive/${query}`);
   if (query.includes("manual")) {
     // Give up at once, with the reason, when the page itself broke.
     const broke = new Promise((_, no) => page.on("pageerror", (e) => no(e)));
