@@ -160,7 +160,12 @@ async function live() {
   return g.problems.map((p) => `[live] ${p}`);
 }
 
-const problems = (await Promise.all([...["realistic", "neon", "retro"].flatMap((s) => [manual(s, "harbour"), manual(s, "lantern"), manual(s, "cities")]), live()])).flat();
+const jobs = [...["realistic", "neon", "retro"].flatMap((s) => [() => manual(s, "harbour"), () => manual(s, "lantern"), () => manual(s, "cities")]), () => live()];
+// All at once is quickest. ONE_AT_A_TIME=1 is for machines short of memory or without a graphics card.
+const results = [];
+if (process.env.ONE_AT_A_TIME) for (const job of jobs) results.push(await job());
+else results.push(...(await Promise.all(jobs.map((job) => job()))));
+const problems = results.flat();
 await browser.close();
 console.log(problems.length ? [...new Set(problems)].join("\n") : "No console errors, every mode finished.");
 process.exit(problems.length ? 1 : 0);

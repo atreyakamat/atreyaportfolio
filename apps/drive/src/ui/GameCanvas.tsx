@@ -115,7 +115,9 @@ function Garage({ tier }: { tier: Tier }) {
   }, [stage, gl, get]);
 
   useFrame(({ camera, size }, dt) => {
-    stage.update(camera as THREE.PerspectiveCamera, Math.min(dt, 0.1), size.width >= 640 && size.width > size.height ? 0.235 : 0);
+    const tall = size.height > size.width && size.width <= 900;
+    const shiftX = size.width >= 640 && size.width > size.height ? 0.235 : 0;
+    stage.update(camera as THREE.PerspectiveCamera, Math.min(dt, 0.1), shiftX, tall ? 0.27 : 0);
   });
   return (
     <>

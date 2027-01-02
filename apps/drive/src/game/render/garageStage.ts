@@ -165,7 +165,7 @@ export class GarageStage {
     this.zoom = clamp(this.zoom * (1 + d * 0.001), 0.72, 1.3);
   }
 
-  update(cam: THREE.PerspectiveCamera, dt: number, shiftX: number) {
+  update(cam: THREE.PerspectiveCamera, dt: number, shiftX: number, shiftY = 0) {
     const v = VIEWS[this.focus];
     this.idle += dt;
     if (this.focus === "car" && this.idle > 4) this.spin += dt * 0.16;
@@ -187,10 +187,13 @@ export class GarageStage {
     if (this.view?.popup) this.view.popup.at.position.y = -this.view.popup.drop * (1 - ease(0.4, 0.5));
     if (this.view?.wing) this.view.wing.rotation.x = 0.55 * ease(0.4, 0.8);
     cam.fov = 45;
-    cam.position.set(Math.sin(this.yaw) * this.dist, this.height, Math.cos(this.yaw) * this.dist + this.along);
+    // A narrow upright screen sees less to the sides, so stand further back.
+    const far = shiftY ? clamp(0.95 / cam.aspect, 1, 2.1) : 1;
+    const back = this.dist * far;
+    cam.position.set(Math.sin(this.yaw) * back, this.look + (this.height - this.look) * far, Math.cos(this.yaw) * back + this.along);
     cam.lookAt(0, this.look, this.along);
-    // Slide the picture so the car clears the menu on the left.
-    cam.setViewOffset(1, 1, -shiftX, 0, 1, 1);
+    // Slide the picture so the car clears the menu: to the right of it, or above it.
+    cam.setViewOffset(1, 1, -shiftX, shiftY, 1, 1);
     cam.updateProjectionMatrix();
     const scene = this.root.parent;
     if (this.tier?.mirror && !this.style.flat && scene) this.mirror.render(scene, cam, 0, []);

@@ -37,30 +37,29 @@ All 24 cars are unlocked by `ALL_CARS_UNLOCKED` in `src/game/state/save.ts`. Par
 
 ## Tested
 
-- 2 January 2027: type check, lint, 258 tests and build pass.
-- On the live site, typing `drive` opens the game page. The test browser had no WebGL 2, so the game showed its "cannot draw" message there.
-- The game was run in Chrome, Firefox and WebKit on machines without a graphics card, before it moved into this repo.
+2 January 2027, on a machine without a graphics card:
+
+- Type check, lint, 258 tests and build pass. `npm audit` reports 0 vulnerabilities.
+- Full play-through of every mode in all three styles, one window at a time. No game errors, only graphics-driver speed warnings.
+- One step failed in that run: Enter on a city results screen did not return to the city (Realistic and Neon). It passed in both when rerun on its own, so it looks like slowness.
+- Garage on upright phone sizes (390x844 and 360x640, emulated): the car shows above the menu.
+- Car balance on all 16 layouts: the widest gap inside a class is 2.1% (the limit is 4%).
+- On the live site, typing `drive` opens the game page. The test browser had no WebGL 2, so no race was run there.
 
 ## Not tested
 
 - A race on the live site.
 - Real phones, tablets, Macs or Edge.
 - Sound, driving feel, or frame rate on a real graphics card.
-- A complete play-through in this repo: the run on 2 January stopped at the time limit, partway through.
 
 ## Known limits
 
-- On a phone held upright, the garage panel covers the car.
-- Without a graphics card, Neon night runs at about 11 fps on Auto quality.
-- Car balance is calculated on the two Port Sarelle roads only, not the city circuits.
+- Without a graphics card, Neon night runs at about 11 fps on Auto quality. Auto is already at its lowest quality there; Retro is the style to pick.
 - Saves live in the browser only.
 
 ## Next, if you come back to it
 
 1. Play one race on a phone and a laptop from the live site.
-2. Fix the upright garage layout.
-3. Speed up Neon night on weak machines.
-4. Include the city circuits in car balance.
-5. Rerun the full play-through on a machine with a graphics card: `node scripts/serve-and.mjs playthrough.mjs` after a build (needs Chrome).
+2. Run `node scripts/serve-and.mjs playthrough.mjs` after a build on a machine with a graphics card (needs Chrome). Add `ONE_AT_A_TIME=1` if memory is short.
 
 More detail: `README.md` (controls and modes), `DECISIONS.md` (why things are as they are), `PERFORMANCE.md` (measured frame times).
