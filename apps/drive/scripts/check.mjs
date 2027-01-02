@@ -2,6 +2,7 @@
 // Types, lint and tests do not depend on each other. The build rewrites
 // .next/types, which the type check reads, so it starts once types are done.
 import { spawn } from "node:child_process";
+import { bin } from "./bin.mjs";
 
 const run = (name, args) =>
   new Promise((done) => {
@@ -20,10 +21,10 @@ const run = (name, args) =>
     });
   });
 
-const next = "node_modules/next/dist/bin/next";
+const next = bin("next/dist/bin/next");
 if (!(await run("typegen", [next, "typegen"]))) process.exit(1);
-const types = run("types", ["node_modules/typescript/bin/tsc", "--noEmit"]);
-const rest = [run("lint", ["node_modules/eslint/bin/eslint.js", "--cache", "--cache-strategy", "content", "--cache-location", "node_modules/.cache/eslint/"]), run("test", ["node_modules/vitest/vitest.mjs", "run"])];
+const types = run("types", [bin("typescript/bin/tsc"), "--noEmit"]);
+const rest = [run("lint", [bin("eslint/bin/eslint.js"), "--cache", "--cache-strategy", "content", "--cache-location", "node_modules/.cache/eslint/"]), run("test", [bin("vitest/vitest.mjs"), "run"])];
 const build = types.then((ok) => ok && run("build", [next, "build"]));
 // `--then "<command>"` runs something against the fresh build while lint and tests finish.
 const at = process.argv.indexOf("--then");

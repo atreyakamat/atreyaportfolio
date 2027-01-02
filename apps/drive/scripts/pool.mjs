@@ -1,4 +1,5 @@
 // Runs several tsx jobs side by side, half the processor's threads at most.
+import { bin } from "./bin.mjs";
 import { spawn } from "node:child_process";
 import { cpus } from "node:os";
 
@@ -10,7 +11,7 @@ export async function runInPool(jobs) {
     for (let job = queue.shift(); job; job = queue.shift()) {
       await new Promise((done) => {
         let out = "";
-        const p = spawn(process.execPath, ["node_modules/tsx/dist/cli.mjs", ...job]);
+        const p = spawn(process.execPath, [bin("tsx/dist/cli.mjs"), ...job]);
         p.stdout.on("data", (d) => (out += d));
         p.stderr.on("data", (d) => process.stderr.write(d));
         p.on("close", () => {
