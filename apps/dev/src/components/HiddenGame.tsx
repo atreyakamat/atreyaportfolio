@@ -2,8 +2,8 @@
 
 import { useEffect, useRef } from "react";
 
-// The hidden game. Set NEXT_PUBLIC_GAME_URL to switch it on; empty means off.
-const GAME_URL: string = process.env.NEXT_PUBLIC_GAME_URL ?? "";
+// The hidden game. It is built from apps/drive. NEXT_PUBLIC_GAME_URL overrides the address; empty means off.
+const GAME_URL: string = process.env.NEXT_PUBLIC_GAME_URL ?? "/drive/";
 
 const WORD = "drive";
 const TAPS = 5;
